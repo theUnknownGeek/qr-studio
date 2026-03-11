@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Code Generator & Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>QR <-> LINK </h1>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('generate', this)">⚡ Generate</div>
+  <div class="tab" onclick="showTab('scan', this)">📷 Scan</div>
+  <div class="tab" onclick="showTab('history', this)">🕓 History</div>
+</div>
+
+<div class="container">
+
+  <!-- GENERATE -->
+  <div class="section active" id="tab-generate">
+    <div class="card">
+      <h2>Generate QR Code</h2>
+      <div class="input-row">
+        <input type="text" id="qrInput" placeholder="Enter URL or any text" />
+        <button id="generateBtn" onclick="generateQR()">⚡ Generate</button>
+      </div>
+    </div>
+
+    <div class="card" id="qrResult" style="display:none;">
+      <h2>Your QR Code</h2>
+      <div class="qr-result" style="display:block;">
+        <img id="qrImage" src="" alt="QR Code" />
+        <div class="qr-text" id="qrTextDisplay"></div>
+        <div class="qr-buttons">
+          <button onclick="downloadQR()" id="downloadBtn">⬇️ Download</button>
+          <button class="outline" onclick="copyText()">📋 Copy Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCAN -->
+  <div class="section" id="tab-scan">
+    <div class="card">
+      <h2>Scan QR Code from Image</h2>
+      <div class="upload-area" id="uploadArea">
+        <p style="font-size:2rem;">📁</p>
+        <p>Click or drag & drop a QR code image</p>
+        <p>Supports PNG, JPG, JPEG</p>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none;" />
+
+      <div class="scan-result" id="scanResult">
+        <div class="label">✅ QR Code Decoded!</div>
+        <div class="value" id="scanValue"></div>
+        <div class="scan-buttons">
+          <button onclick="copyScanResult()">📋 Copy</button>
+          <button class="outline" id="openUrlBtn" style="display:none;">🔗 Open URL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="section" id="tab-history">
+    <div class="card">
+      <h2>Recent QR Codes</h2>
+      <div class="history-grid" id="historyGrid">
+        <div class="empty">No QR codes generated yet</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
