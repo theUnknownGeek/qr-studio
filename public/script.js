@@ -1,6 +1,5 @@
 const API = 'http://localhost:4000/api/qr';
 
-// ─── GENERATE ─────────────────────────────────────────
 async function generateQR() {
   const text = document.getElementById('qrInput').value.trim();
   if (!text) return alert('Please enter a URL or text');
@@ -51,12 +50,10 @@ function copyText() {
   alert('Copied to clipboard!');
 }
 
-// Allow Enter key
 document.getElementById('qrInput').addEventListener('keypress', (e) => {
   if (e.key === 'Enter') generateQR();
 });
 
-// ─── SCAN ─────────────────────────────────────────────
 const uploadArea = document.getElementById('uploadArea');
 const fileInput = document.getElementById('fileInput');
 
@@ -87,7 +84,6 @@ async function handleScanFile(file) {
 
   uploadArea.innerHTML = `<p>🔍 Scanning...</p>`;
 
-  // Use jsQR to decode
   const img = new Image();
   const reader = new FileReader();
 
@@ -110,7 +106,6 @@ async function handleScanFile(file) {
         document.getElementById('scanValue').textContent = code.data;
         document.getElementById('scanResult').style.display = 'block';
 
-        // If it's a URL, show open button
         const openBtn = document.getElementById('openUrlBtn');
         if (code.data.startsWith('http')) {
           openBtn.style.display = 'inline-block';
@@ -134,7 +129,6 @@ function copyScanResult() {
   alert('Copied to clipboard!');
 }
 
-// ─── HISTORY ──────────────────────────────────────────
 async function loadHistory() {
   const res = await fetch(`${API}/history`);
   const history = await res.json();
